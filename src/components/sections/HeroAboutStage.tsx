@@ -26,98 +26,85 @@ export default function HeroAboutStage() {
     const aboutAnchor = document.getElementById("about-portrait-anchor");
     if (!stage || !fly || !heroAnchor || !aboutAnchor) return;
 
-    // Anchor boxes are measured relative to the stage, so scroll position never
-    // leaks into the tween values — no jitter while scrubbing.
-    const boxOf = (el: HTMLElement): AnchorBox => {
+    const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+    // Deterministic placement: the portrait is ONE element positioned directly
+    // between the hero slot (right) and the about slot (left). No tween initial
+    // values can be skipped, so it can never get stuck at left:0 / top:0.
+    const apply = (p: number, flat = false) => {
       const stageRect = stage.getBoundingClientRect();
-      const r = el.getBoundingClientRect();
-      return {
-        x: r.left - stageRect.left,
-        y: r.top - stageRect.top,
-        w: r.width,
-        h: r.height,
-      };
+      const h = heroAnchor.getBoundingClientRect();
+      const a = aboutAnchor.getBoundingClientRect();
+
+      const hx = h.left - stageRect.left;
+      const hy = h.top - stageRect.top;
+      const ax = a.left - stageRect.left;
+      const ay = a.top - stageRect.top;
+
+      const x = lerp(hx, ax, p);
+      const y = lerp(hy, ay, p);
+      const w = lerp(h.width, a.width, p);
+      const ht = lerp(h.height, a.height, p);
+      const ry = flat ? 0 : lerp(-12, 12, p);
+      const rx = flat ? 0 : Math.sin(p * Math.PI) * -8;
+      const s = flat ? 1 : lerp(0.94, 1, p);
+
+      fly.style.width = `${w}px`;
+      fly.style.height = `${ht}px`;
+      fly.style.opacity = "1";
+      fly.style.transform =
+        `translate3d(${x}px, ${y}px, 0) ` +
+        `rotateY(${ry}deg) rotateX(${rx}deg) scale(${s})`;
     };
 
-    const mm = gsap.matchMedia();
+    const desktopMotion = () =>
+      window.matchMedia("(min-width: 1024px)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // Mobile / reduced motion: single portrait simply rests in the hero slot.
-    const placeStatically = () => {
-      const b = boxOf(heroAnchor);
-      gsap.set(fly, {
-        position: "absolute",
-        left: 0,
-        top: 0,
-        x: b.x,
-        y: b.y,
-        width: b.w,
-        height: b.h,
-        rotateX: 0,
-        rotateY: 0,
-        scale: 1,
-        opacity: 1,
-      });
+    // Mobile / reduced motion: portrait simply rests inside the hero.
+    if (!desktopMotion()) {
+      apply(0, true);
+      const onResize = () => apply(0, true);
+      window.addEventListener("resize", onResize);
+      return () => window.removeEventListener("resize", onResize);
+    }
+
+    // Desktop: ScrollTrigger reports progress, a light rAF lerp gives the
+    // silky "scrub" feel while every frame writes the full position.
+    let target = 0;
+    let current = 0;
+    let raf = 0;
+
+    const tick = () => {
+      current = lerp(current, target, 0.12);
+      if (Math.abs(current - target) < 0.0005) current = target;
+      apply(current);
+      raf = requestAnimationFrame(tick);
     };
+    raf = requestAnimationFrame(tick);
 
-    mm.add("(max-width: 1023px)", placeStatically);
-    mm.add("(prefers-reduced-motion: reduce)", placeStatically);
+    const trigger = ScrollTrigger.create({
+      trigger: stage,
+      start: "top top",
+      end: "bottom bottom",
+      onUpdate: (self) => {
+        target = self.progress;
+      },
+      onRefresh: (self) => {
+        target = self.progress;
+        current = self.progress;
+        apply(current);
+      },
+    });
 
-    // Desktop with motion: one portrait, scrubbed along a 3D arc from the
-    // hero anchor (right) into the about anchor (left).
-    mm.add(
-      "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-      () => {
-        gsap.set(fly, {
-          position: "absolute",
-          left: 0,
-          top: 0,
-          transformOrigin: "center center",
-          transformStyle: "preserve-3d",
-          opacity: 1,
-        });
+    target = trigger.progress;
+    current = trigger.progress;
+    apply(current);
 
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: stage,
-            start: "top top",
-            end: "bottom bottom",
-            scrub: 1.4,
-            invalidateOnRefresh: true,
-          },
-        });
-
-        tl.fromTo(
-          fly,
-          () => {
-            const b = boxOf(heroAnchor);
-            return {
-              x: b.x,
-              y: b.y,
-              width: b.w,
-              height: b.h,
-              rotateY: -12,
-              rotateX: 7,
-              scale: 0.94,
-            };
-          },
-          () => {
-            const b = boxOf(aboutAnchor);
-            return {
-              x: b.x,
-              y: b.y,
-              width: b.w,
-              height: b.h,
-              rotateY: 12,
-              rotateX: -7,
-              scale: 1,
-              ease: "none",
-            };
-          }
-        );
-      }
-    );
-
-    return () => mm.revert();
+    return () => {
+      cancelAnimationFrame(raf);
+      trigger.kill();
+    };
   }, []);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
