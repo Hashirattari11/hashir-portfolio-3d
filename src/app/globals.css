@@ -37,6 +37,16 @@ h3,
   perspective: 1200px;
 }
 
+/* Custom cursor: only on fine-pointer desktop devices */
+.custom-cursor-glow {
+  display: none;
+}
+@media (pointer: fine) and (min-width: 1024px) {
+  .custom-cursor-glow {
+    display: block;
+  }
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 9px;

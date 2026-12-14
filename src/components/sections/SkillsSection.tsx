@@ -71,6 +71,15 @@ function SkillCard({
           </span>
         ))}
       </div>
+
+      {group.note && (
+        <p
+          className="mt-4 text-xs leading-relaxed text-zinc-500"
+          style={{ transform: "translateZ(10px)" }}
+        >
+          {group.note}
+        </p>
+      )}
     </motion.div>
   );
 }
@@ -90,12 +99,13 @@ export default function SkillsSection() {
             THE TOOLS BEHIND THE WORK.
           </h2>
           <p className="text-zinc-400 text-base sm:text-lg">
-            A practical stack spanning AI research, full-stack engineering and
-            the everyday tools that turn experiments into products.
+            A practical stack spanning AI and LLM engineering, cross-platform
+            mobile development, backend APIs and the everyday tools that turn
+            experiments into products.
           </p>
         </div>
 
-        <div className="perspective-1200 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="perspective-1200 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {SKILL_GROUPS.map((group, index) => (
             <SkillCard key={group.title} group={group} index={index} />
           ))}

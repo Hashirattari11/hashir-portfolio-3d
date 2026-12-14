@@ -16,18 +16,33 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Hashir — AI Engineer, Full-Stack Developer & Startup Founder",
+  metadataBase: new URL("https://hashir-portfolio-3d.vercel.app"),
+  title:
+    "Hashir — AI Engineer, LLM Developer & Mobile Application Developer",
   description:
-    "Personal portfolio of Hashir — AI Engineer, Full-Stack Developer, and Startup Founder building intelligent products including Breaklytix and Tevrox.",
+    "Personal portfolio of Muhammad Hashir Attari (Hashir) — AI Engineer, LLM Developer and mobile application developer building intelligent products with Python, FastAPI, Next.js, React Native and Supabase, including Breaklytix, Tevrox and FounderHub.",
   keywords: [
     "Hashir",
+    "Muhammad Hashir Attari",
     "AI Engineer",
+    "LLM Developer",
+    "Generative AI Developer",
     "Full-Stack Developer",
+    "Mobile Application Developer",
+    "Flutter Developer",
+    "React Native Developer",
+    "Cross-platform Mobile Apps",
+    "Supabase",
+    "FastAPI",
+    "LangChain",
+    "RAG",
     "Startup Founder",
     "Breaklytix",
     "Tevrox",
+    "FounderHub",
     "Computer Vision",
     "Next.js Portfolio",
+    "Karachi Pakistan Developer",
   ],
   openGraph: {
     title: "Hashir — AI Engineer, Full-Stack Developer & Startup Founder",
@@ -54,6 +69,43 @@ export default function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} dark scroll-smooth`}
     >
       <body className="bg-[#050508] text-zinc-100 font-sans antialiased selection:bg-purple-500/30 selection:text-white overflow-x-hidden">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Muhammad Hashir Attari",
+              alternateName: "Hashir",
+              url: "https://hashir-portfolio-3d.vercel.app",
+              email: "mailto:hashirattari73@gmail.com",
+              jobTitle: "AI Engineer & Mobile Application Developer",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Karachi",
+                addressCountry: "PK",
+              },
+              sameAs: [
+                "https://github.com/Hashirattari11",
+                "https://www.linkedin.com/in/hashir-a-a831b4450/",
+                "https://tevrox.store",
+                "https://founderhub.site",
+                "https://breaklytix.site",
+              ],
+              knowsAbout: [
+                "Artificial Intelligence",
+                "Large Language Models",
+                "Retrieval-Augmented Generation",
+                "Computer Vision",
+                "Mobile Application Development",
+                "React Native",
+                "Supabase",
+                "FastAPI",
+                "Next.js",
+              ],
+            }),
+          }}
+        />
         {children}
       </body>
     </html>

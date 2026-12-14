@@ -5,6 +5,7 @@ import CustomCursor from "@/components/ui/CustomCursor";
 import FooterYear from "@/components/ui/FooterYear";
 import HeroAboutStage from "@/components/sections/HeroAboutStage";
 import ProjectsSection from "@/components/sections/ProjectsSection";
+import MobileApplicationsSection from "@/components/sections/MobileApplicationsSection";
 import SkillsSection from "@/components/sections/SkillsSection";
 import FounderJourneySection from "@/components/sections/FounderJourneySection";
 import ContactSection from "@/components/sections/ContactSection";
@@ -19,6 +20,7 @@ export default function HomePage() {
       <main>
         <HeroAboutStage />
         <ProjectsSection />
+        <MobileApplicationsSection />
         <SkillsSection />
         <FounderJourneySection />
         <ContactSection />

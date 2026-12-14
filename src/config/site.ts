@@ -1,6 +1,13 @@
 // src/config/site.ts
 // Single typed source of truth for all copy, placeholders and factual data.
 // No fabricated metrics, reviews, follower counts or fake URLs.
+//
+// Truth rules (verified 12 Dec 2026):
+//  - Flutter / Dart: no Flutter SDK, pubspec.yaml or .dart code exists on this
+//    machine, and no resume mentions it -> listed as a LEARNING track only.
+//  - Tevrox mobile app is React Native + Expo (apps/mobile/package.json).
+//  - FounderHub is a web platform; no public mobile build is verified.
+//  - No Play Store / App Store / APK links exist -> none are shown.
 
 export type Project = {
   id: string;
@@ -26,13 +33,44 @@ export type SkillGroup = {
   title: string;
   description: string;
   skills: string[];
+  note?: string;
+};
+
+export type MobileScreenshot = {
+  src: string;
+  alt: string;
+  label: string;
+  width: number;
+  height: number;
+};
+
+export type MobileProject = {
+  id: string;
+  number: string;
+  title: string;
+  category: string;
+  status: string;
+  description: string;
+  tech: string[];
+  features: string[];
+  websiteUrl: string;
+  websiteLabel: string;
+  mobileStatus: string;
+  screenshots: MobileScreenshot[];
+};
+
+export type ResumeOption = {
+  label: string;
+  detail: string;
+  href: string;
 };
 
 export const SITE_CONFIG = {
   name: "Hashir",
-  role: "AI Engineer, Full-Stack Developer & Startup Founder",
+  fullName: "Muhammad Hashir Attari",
+  role: "AI Engineer, LLM Developer & Mobile Application Developer",
   portraitSrc: "/images/hashir-portrait.jpg",
-  portraitAlt: "Hashir — AI Engineer and Startup Founder",
+  portraitAlt: "Hashir — AI Engineer and Mobile Application Developer",
   contact: {
     email:
       process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hashirattari73@gmail.com",
@@ -44,6 +82,22 @@ export const SITE_CONFIG = {
       "https://github.com/Hashirattari11",
   },
 } as const;
+
+// The main "Download Resume" CTA downloads this file directly.
+export const PRIMARY_RESUME = "/resume/Hashir_Flutter_Developer_Resume.pdf";
+
+export const RESUME_OPTIONS: ResumeOption[] = [
+  {
+    label: "AI Engineer Resume",
+    detail: "AI, LLM and full-stack engineering profile",
+    href: "/resume/Hashir_AI_Engineer_Resume.pdf",
+  },
+  {
+    label: "Flutter Developer Resume",
+    detail: "Flutter, Dart and mobile application profile",
+    href: "/resume/Hashir_Flutter_Developer_Resume.pdf",
+  },
+];
 
 export const PROJECTS: Project[] = [
   {
@@ -67,13 +121,13 @@ export const PROJECTS: Project[] = [
     id: "tevrox",
     number: "02",
     category: "AI Skincare Technology",
-    status: "Prototype",
+    status: "Live Platform",
     title: "Tevrox",
     role: "Founder & AI Engineer",
     description:
-      "An intelligent skincare technology concept that combines computer-vision-based skin assessment with personalized routine guidance, built around transparent and explainable recommendations.",
-    highlights: ["Skin assessment", "Personalized routines", "Explainable recommendations"],
-    tech: ["Computer Vision", "Python", "OpenCV", "React"],
+      "An AI-powered skincare platform with image-based skin analysis, personalised routines, ingredient and product information, and product comparison. A React Native (Expo) mobile app is backed by Supabase and a REST API.",
+    highlights: ["AI skin analysis", "Personalised routines", "Product comparison"],
+    tech: ["React Native", "Expo", "Supabase", "Gemini API"],
     websiteUrl: "https://tevrox.store",
   },
   {
@@ -121,21 +175,167 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+export const MOBILE_PROJECTS: MobileProject[] = [
+  {
+    id: "tevrox-mobile",
+    number: "01",
+    title: "Tevrox",
+    category: "AI Skincare",
+    status: "Live web platform · Expo mobile app",
+    description:
+      "AI-powered skincare platform with image-based analysis, skincare routines, ingredient information and product comparison. The mobile app is built with React Native and Expo, with Supabase authentication and a REST API behind it.",
+    tech: [
+      "React Native",
+      "Expo",
+      "Expo Router",
+      "Supabase",
+      "PostgreSQL",
+      "Gemini API",
+    ],
+    features: [
+      "AI skin analysis",
+      "Skincare routines",
+      "Ingredient info",
+      "Product comparison",
+      "Auth & secure session",
+    ],
+    websiteUrl: "https://tevrox.store",
+    websiteLabel: "tevrox.store",
+    mobileStatus: "No public Play Store / App Store listing verified.",
+    screenshots: [
+      {
+        src: "/mobile/tevrox/skincare-en-mobile.jpg",
+        alt: "Tevrox mobile app: AI skin scan screen",
+        label: "Skin scan",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/mobile/tevrox/analysis-report-en-mobile.jpg",
+        alt: "Tevrox mobile app: skin analysis report",
+        label: "Analysis",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/mobile/tevrox/routines-en-mobile.jpg",
+        alt: "Tevrox mobile app: skincare routines",
+        label: "Routines",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/mobile/tevrox/products-en-mobile.jpg",
+        alt: "Tevrox mobile app: products and ingredients",
+        label: "Products",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/mobile/tevrox/dashboard-en-desktop.jpg",
+        alt: "Tevrox dashboard on desktop",
+        label: "Tevrox dashboard",
+        width: 1440,
+        height: 900,
+      },
+    ],
+  },
+  {
+    id: "founderhub",
+    number: "02",
+    title: "FounderHub",
+    category: "Startup Collaboration",
+    status: "Live web platform",
+    description:
+      "Startup collaboration platform that helps founders and teams manage communication and collaboration: profiles, team management, messaging, meetings, notifications and role-based access, with an admin dashboard.",
+    tech: ["React", "Vite", "FastAPI", "Supabase", "PostgreSQL"],
+    features: [
+      "Authentication",
+      "Team management",
+      "Messaging",
+      "Meetings",
+      "Notifications",
+      "Role-based access",
+      "Dashboard",
+    ],
+    websiteUrl: "https://founderhub.site",
+    websiteLabel: "founderhub.site",
+    mobileStatus: "No public mobile build verified.",
+    screenshots: [
+      {
+        src: "/mobile/founderhub/founderhub-home.jpg",
+        alt: "FounderHub home page",
+        label: "FounderHub",
+        width: 1200,
+        height: 789,
+      },
+    ],
+  },
+];
+
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    title: "AI & Machine Learning",
-    description: "Models, pipelines and applied intelligence",
-    skills: ["Python", "PyTorch", "TensorFlow", "OpenCV", "Transformers", "LangChain"],
+    title: "AI & LLM Engineering",
+    description: "Models, agents and applied intelligence",
+    skills: [
+      "Python",
+      "Generative AI",
+      "Gemini API",
+      "OpenAI API",
+      "LangChain",
+      "RAG",
+      "AI Agents",
+      "NLP",
+    ],
   },
   {
-    title: "Web & Full-Stack",
-    description: "Interfaces, APIs and production apps",
-    skills: ["Next.js", "React", "TypeScript", "Node.js", "Tailwind CSS", "PostgreSQL"],
+    title: "Mobile Development",
+    description: "Cross-platform apps and API-driven UI",
+    skills: [
+      "React Native",
+      "Expo",
+      "Expo Router",
+      "Mobile UI Development",
+      "REST API Integration",
+    ],
+    note: "Flutter & Dart are a learning track — no production Flutter project yet.",
   },
   {
-    title: "Tools & Workflow",
+    title: "Backend",
+    description: "APIs, auth and data layers",
+    skills: [
+      "FastAPI",
+      "Django",
+      "Node.js",
+      "PostgreSQL",
+      "Supabase",
+      "Authentication",
+    ],
+  },
+  {
+    title: "Frontend",
+    description: "Interfaces and production web apps",
+    skills: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Tailwind CSS",
+    ],
+  },
+  {
+    title: "Tools",
     description: "How ideas move from notebook to shipped",
-    skills: ["Git", "Docker", "FastAPI", "Vercel", "Figma", "Jupyter"],
+    skills: [
+      "Git",
+      "GitHub",
+      "Docker",
+      "GitHub Actions",
+      "AWS EC2",
+      "Vercel",
+    ],
   },
 ];
 
@@ -163,9 +363,9 @@ export const JOURNEY_TIMELINE: JourneyItem[] = [
   },
   {
     phase: "Founder",
-    title: "Breaklytix & Tevrox",
+    title: "Breaklytix, Tevrox & FounderHub",
     subtitle: "From Ideas to Impact",
     description:
-      "Turning meaningful problems into products: an API change impact platform for developers and an AI-driven skincare technology venture.",
+      "Turning meaningful problems into products: an API change impact platform, an AI skincare platform with a mobile app, and a startup collaboration platform.",
   },
 ];

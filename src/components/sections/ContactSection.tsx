@@ -10,7 +10,7 @@ import {
   CheckCircle2,
   AlertCircle,
 } from "lucide-react";
-import { SITE_CONFIG } from "@/config/site";
+import { RESUME_OPTIONS, SITE_CONFIG } from "@/config/site";
 
 export default function ContactSection() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -94,6 +94,24 @@ export default function ContactSection() {
               <Code2 className="h-4 w-4 text-zinc-300" />
               <span>GitHub Profile</span>
             </a>
+          </div>
+
+          <div className="pt-2">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
+              Resume
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {RESUME_OPTIONS.map((resume) => (
+                <a
+                  key={resume.href}
+                  href={resume.href}
+                  download
+                  className="glass-panel rounded-xl px-4 py-2.5 text-xs font-medium text-zinc-200 transition hover:border-purple-400/50 hover:text-white"
+                >
+                  {resume.label} · PDF
+                </a>
+              ))}
+            </div>
           </div>
         </div>
 

@@ -512,9 +512,9 @@ export default function FlutterDeveloperPage() {
           <p>
             © <FooterYear /> Muhammad Hashir Attari · Mobile Developer Profile
           </p>
-          <a href="/" className="hover:text-[#1d1c1a]">
+          <Link href="/" className="hover:text-[#1d1c1a]">
             Main AI portfolio: hashir-portfolio-3d.vercel.app
-          </a>
+          </Link>
         </footer>
       </div>
     </div>

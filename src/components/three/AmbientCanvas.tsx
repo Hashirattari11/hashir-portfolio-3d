@@ -6,6 +6,19 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { useReducedMotion } from "framer-motion";
 
+// Deterministic PRNG: keeps the starfield stable and keeps render pure
+// (no Math.random() during render).
+function mulberry32(seed: number) {
+  let a = seed;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 function SpaceScene() {
   const pointsRef = useRef<THREE.Points>(null);
   const ringOneRef = useRef<THREE.Mesh>(null);
@@ -19,13 +32,14 @@ function SpaceScene() {
     const purple = new THREE.Color("#8b5cf6");
     const blue = new THREE.Color("#3b82f6");
     const silver = new THREE.Color("#d4d4d8");
+    const random = mulberry32(2026);
 
     for (let i = 0; i < count; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 24;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 18;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 16;
+      pos[i * 3] = (random() - 0.5) * 24;
+      pos[i * 3 + 1] = (random() - 0.5) * 18;
+      pos[i * 3 + 2] = (random() - 0.5) * 16;
 
-      const r = Math.random();
+      const r = random();
       const c = r < 0.42 ? purple : r < 0.78 ? blue : silver;
       col[i * 3] = c.r;
       col[i * 3 + 1] = c.g;

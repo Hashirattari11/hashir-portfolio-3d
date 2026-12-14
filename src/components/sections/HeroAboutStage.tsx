@@ -6,9 +6,8 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown, Sparkles } from "lucide-react";
+import ResumeDownload from "@/components/ui/ResumeDownload";
 import { SITE_CONFIG } from "@/config/site";
-
-type AnchorBox = { x: number; y: number; w: number; h: number };
 
 export default function HeroAboutStage() {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -156,22 +155,22 @@ export default function HeroAboutStage() {
           <div className="max-w-xl space-y-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-purple-500/25 bg-purple-500/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-purple-300">
               <Sparkles className="h-3.5 w-3.5" />
-              AI Engineer • Founder • Builder
+              AI Engineer • Mobile Developer • Founder
             </div>
 
             <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              BUILDING INTELLIGENCE.
+              BUILDING INTELLIGENT AI PRODUCTS
               <br />
               <span className="bg-gradient-to-r from-purple-400 via-violet-300 to-blue-400 bg-clip-text text-transparent">
-                CREATING WHAT&apos;S NEXT.
+                &amp; MODERN MOBILE APPLICATIONS.
               </span>
             </h1>
 
             <p className="max-w-lg text-base leading-relaxed text-zinc-300 sm:text-lg">
-              I&apos;m Hashir — an AI Engineer, Full-Stack Developer and startup
-              founder turning complex ideas into intelligent, real-world
-              products. From developer tooling to computer vision, I build with
-              curiosity and ship with purpose.
+              I&apos;m Muhammad Hashir Attari, an AI Engineer and mobile
+              application developer focused on building AI-powered
+              applications, intelligent automation systems, and modern
+              cross-platform mobile experiences.
             </p>
 
             <div className="flex flex-wrap items-center gap-4">
@@ -179,15 +178,10 @@ export default function HeroAboutStage() {
                 href="#projects"
                 className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-[0_0_25px_rgba(139,92,246,0.35)] transition hover:brightness-110"
               >
-                Explore My Work
+                Explore My Projects
                 <ArrowDown className="h-4 w-4" />
               </a>
-              <a
-                href="#contact"
-                className="glass-panel inline-flex items-center rounded-xl px-5 py-3 text-sm font-semibold text-zinc-100 transition hover:border-purple-400/50"
-              >
-                Let&apos;s Talk
-              </a>
+              <ResumeDownload />
             </div>
           </div>
 
@@ -234,6 +228,8 @@ export default function HeroAboutStage() {
             <div className="grid grid-cols-2 gap-3 pt-2">
               {[
                 "AI Engineer",
+                "LLM Developer",
+                "Mobile App Developer",
                 "Full-Stack Developer",
                 "Startup Founder",
                 "Computer Vision",
@@ -312,7 +308,9 @@ export default function HeroAboutStage() {
               <p className="font-display text-sm font-semibold text-white">
                 Hashir
               </p>
-              <p className="text-xs text-zinc-300">AI Engineer &amp; Founder</p>
+              <p className="text-xs text-zinc-300">
+                AI Engineer &amp; Mobile Developer
+              </p>
             </div>
             <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]" />
           </div>

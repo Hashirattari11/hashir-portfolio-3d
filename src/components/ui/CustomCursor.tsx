@@ -1,7 +1,7 @@
 // src/components/ui/CustomCursor.tsx
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import {
   motion,
   useMotionValue,
@@ -11,7 +11,6 @@ import {
 
 export default function CustomCursor() {
   const prefersReducedMotion = useReducedMotion();
-  const [enabled, setEnabled] = useState(false);
 
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
@@ -20,12 +19,6 @@ export default function CustomCursor() {
 
   useEffect(() => {
     if (prefersReducedMotion) return;
-    const isFinePointer = window.matchMedia(
-      "(pointer: fine) and (min-width: 1024px)"
-    ).matches;
-    if (!isFinePointer) return;
-
-    setEnabled(true);
     const onMove = (e: MouseEvent) => {
       cursorX.set(e.clientX);
       cursorY.set(e.clientY);
@@ -34,13 +27,13 @@ export default function CustomCursor() {
     return () => window.removeEventListener("mousemove", onMove);
   }, [cursorX, cursorY, prefersReducedMotion]);
 
-  if (!enabled) return null;
+  if (prefersReducedMotion) return null;
 
   return (
     <motion.div
       aria-hidden="true"
       style={{ x: springX, y: springY }}
-      className="pointer-events-none fixed left-0 top-0 z-50 -translate-x-1/2 -translate-y-1/2 hidden lg:block"
+      className="custom-cursor-glow pointer-events-none fixed left-0 top-0 z-50 -translate-x-1/2 -translate-y-1/2"
     >
       <div className="h-8 w-8 rounded-full border border-purple-400/50 bg-purple-500/10 shadow-[0_0_25px_rgba(139,92,246,0.35)]" />
     </motion.div>
